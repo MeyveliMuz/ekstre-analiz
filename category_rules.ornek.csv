@@ -1,0 +1,46 @@
+desen,satici,kategori,guven
+# desen: aciklamanin Turkce harfleri ASCII'ye cevrilmis BUYUK HARF halinde aranan regex. Ilk eslesen kural kullanilir. Kendi kurallarin icin bu dosyayi category_rules.csv olarak kopyala.,,,
+A101,A101,Market,yuksek
+\bBIM\b|BIM A\.?S,BİM,Market,yuksek
+\bSOK\b|SOK-,ŞOK,Market,yuksek
+MIGROS,Migros,Market,yuksek
+CARREFOUR,CarrefourSA,Market,yuksek
+TARIM KREDI,Tarım Kredi Market,Market,yuksek
+GETIR,Getir,Market,dusuk
+YEMEKSEPETI,Yemeksepeti,Yeme-içme,yuksek
+BURGER KING,Burger King,Yeme-içme,yuksek
+SBX |STARBUCKS,Starbucks,Yeme-içme,yuksek
+COFFEE|CAFE|KAFE,Kafeler (çeşitli),Yeme-içme,yuksek
+PIZZA,Pizzacı,Yeme-içme,yuksek
+DONDURMA,Dondurmacılar (çeşitli),Yeme-içme,yuksek
+KEBAP|DONER|PIDE|(?<!GENC )RESTORAN|FIRIN|YEMEK,Restoran/fırın (çeşitli),Yeme-içme,yuksek
+\bOPET\b|\bSHELL\b|PETROL|AKARYAKIT|TOTAL-,Akaryakıt istasyonları (çeşitli),Ulaşım ve yakıt,yuksek
+TUVTURK,TÜVTÜRK (araç muayene),Ulaşım ve yakıt,yuksek
+VAPUR|FERIBOT,Vapur/feribot,Ulaşım ve yakıt,yuksek
+TCDD,TCDD,Ulaşım ve yakıt,yuksek
+OBILET,Obilet,Ulaşım ve yakıt,yuksek
+TAKSI\b,Taksi,Ulaşım ve yakıt,yuksek
+VODAFONE,Vodafone,Faturalar,yuksek
+TURKCELL,Turkcell,Faturalar,yuksek
+TTMOBIL|TURK TELEKOM,Türk Telekom,Faturalar,yuksek
+FATURA ODEME,Fatura ödeme,Faturalar,yuksek
+NETFLIX,Netflix,Abonelikler,yuksek
+SPOTIFY,Spotify,Abonelikler,yuksek
+YOUTUBE,YouTube,Abonelikler,yuksek
+GOOGLE\*?ONE|GOOGLE ONE,Google One,Abonelikler,yuksek
+CLAUDE,Claude (Anthropic),Abonelikler,yuksek
+CHATGPT|OPENAI,OpenAI,Abonelikler,yuksek
+AMAZON,Amazon,Online alışveriş,yuksek
+TRENDYOL,Trendyol,Online alışveriş,yuksek
+HEPSI,Hepsiburada,Online alışveriş,yuksek
+TEMU,Temu,Online alışveriş,yuksek
+DOLAP\.COM,Dolap,Online alışveriş,yuksek
+VATAN BILGISAYAR|MEDIAMARKT|TEKNOSA,Elektronik mağazası,Elektronik,yuksek
+KITAPYURD,Kitapyurdu,Eğitim,yuksek
+KIRTASIYE|KITAP,Kitap/kırtasiye (çeşitli),Eğitim,yuksek
+ECZANE,Eczane,Sağlık,yuksek
+HASTA|SAGLIK BAKANLIGI,Hastane,Sağlık,yuksek
+STEAM,Steam,Eğlence,yuksek
+BILETINIAL|BILETIX,Etkinlik bileti,Eğlence,yuksek
+MUZE,Müze,Eğlence,yuksek
+KOCTAS|IKEA,Ev/yapı market,Kira ve konut,yuksek

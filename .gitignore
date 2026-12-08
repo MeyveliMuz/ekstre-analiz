@@ -1,0 +1,14 @@
+# Gizli anahtarlar
+credentials.json
+token.json
+# Kisisel veri ve ayarlar
+ayarlar.json
+category_rules.csv
+elle_harcamalar.csv
+raw/
+manual/
+decrypted/
+output/
+# Python
+__pycache__/
+*.pyc

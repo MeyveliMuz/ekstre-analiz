@@ -1,0 +1,11 @@
+{
+  "baslangic": "2026/01/01",
+  "kartlar": {
+    "ziraat": "0000",
+    "isbank": "0000",
+    "akbank": "0000",
+    "vakifbank": "0000"
+  },
+  "haric_bankalar": [],
+  "ek_notlar": []
+}

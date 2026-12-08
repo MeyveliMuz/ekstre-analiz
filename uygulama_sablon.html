@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harcamalarım</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1c1e;--mut:#6c6c72;--line:#e5e3dd;--soft:#efeee9;--acc:#2f5d8a;--acc-s:#2f5d8a1f;
+--warn:#8a5a00;--warn-bg:#fff4d6;--neg:#2e7d4f;--c1:#2f6f8f;--c2:#d0773a;--c3:#7a5aa6;--c4:#3f8f5a;--c5:#8a8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1e1e21;--ink:#ececef;--mut:#a2a2aa;--line:#323237;
+--soft:#26262a;--acc:#86b5e0;--acc-s:#86b5e024;--warn:#f0c26a;--warn-bg:#3a2f12;--neg:#6cc28a;--c1:#5aa6c8;--c2:#e8955c;--c3:#a98bd4;--c4:#6cc28a;--c5:#a8a89c}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1e1e21;--ink:#ececef;--mut:#a2a2aa;--line:#323237;--soft:#26262a;--acc:#86b5e0;--acc-s:#86b5e024;
+--warn:#f0c26a;--warn-bg:#3a2f12;--neg:#6cc28a;--c1:#5aa6c8;--c2:#e8955c;--c3:#a98bd4;--c4:#6cc28a;--c5:#a8a89c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 6px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.tab{border:1px solid transparent;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.tab:hover{background:var(--soft);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab.sep{margin-left:auto}
+.tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-left:5px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip.all{font-weight:600}
+.filt{margin-left:auto;font-size:13px;color:var(--mut)}
+.filt button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 9px;margin-left:6px;cursor:pointer}
+main{padding:14px 0 60px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:420px){.kpi b{font-size:18px}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;color:var(--mut);font-size:12.5px}
+.kpi b{display:block;font-size:22px;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mut);font-size:12px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h2 small{font-weight:400;color:var(--mut);font-size:12.5px}
+.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;padding:4px 6px;border-radius:8px;cursor:pointer}
+.hb:hover{background:var(--soft)} .hb.on{background:var(--acc-s)}
+.hb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:12px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
+.hb .t span{height:100%}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .v small{color:var(--mut);margin-left:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--soft)}
+td.cell{cursor:pointer} td.cell:hover{background:var(--acc-s)}
+td.z{color:var(--line)}
+tfoot td{font-weight:700}
+.bd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mut);margin-left:6px}
+.neg{color:var(--neg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tools input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit}
+.tools select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
+.more{margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer}
+svg text{font-family:inherit}
+.mbar{cursor:pointer} .mbar:hover rect{opacity:.85}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.note{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+.cov{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:1px 6px;font-size:12px}
+.cov.f{background:var(--acc-s)} .cov.p{background:var(--warn-bg);color:var(--warn)} .cov.n{color:var(--mut)}
+ul.plain{margin:6px 0 0;padding-left:18px} ul.plain li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Harcamalarım</h1><p id="sub"></p></header>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Ay seçimi"></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+<div class="wrap"><main id="main"></main></div>
+<script>
+const D = /*VERI*/;
+const BANKS = [
+  {id:'ziraat', ad:'Ziraat', renk:'var(--c1)'},
+  {id:'isbank', ad:'İş Bankası', renk:'var(--c2)'},
+  {id:'akbank', ad:'Akbank', renk:'var(--c3)'},
+  {id:'vakifbank', ad:'VakıfBank', renk:'var(--c4)'},
+  {id:'nakit', ad:'Nakit / elden', renk:'var(--c5)'}
+].filter(b => D.bankalar.includes(b.id));
+const BANK = Object.fromEntries(BANKS.map(b => [b.id, b]));
+const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const ayAd = m => AYLAR[+m.slice(5,7)-1] + ' ' + m.slice(0,4);
+const ayKisa = m => AYLAR[+m.slice(5,7)-1];
+const nf0 = new Intl.NumberFormat('tr-TR', {maximumFractionDigits:0});
+const nf2 = new Intl.NumberFormat('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const tl = (v, k) => (k ? nf2 : nf0).format(v) + ' TL';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tarih = t => t.slice(8,10) + '.' + t.slice(5,7) + '.' + t.slice(0,4);
+const sum = a => a.reduce((s, i) => s + i.v, 0);
+
+let st = {ay: 'hepsi', bankalar: new Set(BANKS.map(b => b.id)), kat: null, q: '', sira: 'tarih', limit: 150};
+try { const k = JSON.parse(localStorage.getItem('harcama-durum') || 'null');
+  if (k) { if (k.ay === 'hepsi' || k.ay === 'durum' || D.aylar.includes(k.ay)) st.ay = k.ay;
+           if (Array.isArray(k.bankalar) && k.bankalar.length) st.bankalar = new Set(k.bankalar.filter(b => BANK[b])); } } catch (e) {}
+function kaydet() { try { localStorage.setItem('harcama-durum', JSON.stringify({ay: st.ay, bankalar: [...st.bankalar]})); } catch (e) {} }
+
+function secili(opt = {}) {
+  const ay = opt.ay ?? st.ay, kat = opt.kat === undefined ? st.kat : opt.kat;
+  return D.islemler.filter(i => (ay === 'hepsi' || i.m === ay) && st.bankalar.has(i.b) && (!kat || i.k === kat));
+}
+function grupla(arr, f) { const g = {}; for (const i of arr) (g[f(i)] ??= []).push(i); return g; }
+
+/* ---------------- ust bar ---------------- */
+function tabs() {
+  const el = document.getElementById('tabs');
+  const t = [['hepsi', 'Tüm aylar']].concat(D.aylar.map(m => [m, ayAd(m)])).concat([['durum', 'Veri durumu']]);
+  el.innerHTML = t.map(([id, ad]) => {
+    const eksik = D.aylar.includes(id) && BANKS.some(b => st.bankalar.has(b.id) && (D.kapsam[id][b.id] ?? 0) < 0.95 && D.kapsam_beklenen[b.id]);
+    return `<button class="tab${id === 'durum' ? ' sep' : ''}" role="tab" aria-selected="${st.ay === id}" data-ay="${id}">${ad}${eksik ? '<span class="dot" title="Bu ayda bazı bankaların verisi eksik"></span>' : ''}</button>`;
+  }).join('');
+  el.querySelectorAll('.tab').forEach(b => b.onclick = () => { st.ay = b.dataset.ay; st.kat = null; st.limit = 150; kaydet(); render(); });
+  const on = el.querySelector('[aria-selected="true"]'); if (on) on.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+function chips() {
+  const el = document.getElementById('chips');
+  const hepsi = st.bankalar.size === BANKS.length;
+  el.innerHTML = `<button class="chip all" aria-pressed="${hepsi}" data-b="*">Tüm bankalar</button>` +
+    BANKS.map(b => `<button class="chip" aria-pressed="${st.bankalar.has(b.id)}" data-b="${b.id}"><i style="background:${b.renk}"></i>${b.ad}</button>`).join('') +
+    (st.kat ? `<span class="filt">Kategori: <b>${esc(st.kat)}</b><button data-clear>✕ kaldır</button></span>` : '');
+  el.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    const b = c.dataset.b;
+    if (b === '*') st.bankalar = new Set(BANKS.map(x => x.id));
+    else if (hepsi) st.bankalar = new Set([b]);            // "hepsi" secilideyken tiklanan bankayi tek basina goster
+    else if (st.bankalar.has(b)) { st.bankalar.delete(b); if (!st.bankalar.size) st.bankalar = new Set(BANKS.map(x => x.id)); }
+    else st.bankalar.add(b);
+    st.limit = 150; kaydet(); render();
+  });
+  const cl = el.querySelector('[data-clear]'); if (cl) cl.onclick = () => { st.kat = null; render(); };
+}
+
+/* ---------------- parcalar ---------------- */
+function uyarilar(ay) {
+  const aylar = ay === 'hepsi' ? D.aylar : [ay];
+  const m = [];
+  for (const b of BANKS) {
+    if (!st.bankalar.has(b.id) || !D.kapsam_beklenen[b.id]) continue;
+    const eksik = aylar.filter(a => !(D.kapsam[a][b.id]));
+    if (!eksik.length) continue;
+    m.push(`<b>${b.ad}</b> ${eksik.map(ayKisa).join(', ')}`);
+  }
+  return m.length ? `<div class="warn">Henüz gelmemiş ekstre — ${m.join(' · ')}. Bu ${aylar.length > 1 ? 'ayların' : 'ayın'} toplamı o banka olmadan hesaplandı.
+    <a href="#" data-durum style="color:inherit">Ayrıntı: Veri durumu</a></div>` : '';
+}
+const kisaT = t => t.slice(8, 10) + '.' + t.slice(5, 7);
+function donemSatiri(ay) {
+  const p = BANKS.filter(b => st.bankalar.has(b.id) && b.id !== 'nakit').map(b => {
+    const d = D.donemler[ay][b.id];
+    return `<span class="bd" style="background:${b.renk}"></span>${b.ad} ${d ? kisaT(d[0]) + '–' + kisaT(d[1]) : '<i>yok</i>'}`;
+  });
+  return `<p class="note" style="margin:0 0 10px">Ekstre dönemleri: ${p.join(' &nbsp;·&nbsp; ')}</p>`;
+}
+
+function kpis(arr, ay) {
+  const top = sum(arr);
+  const kat = Object.entries(grupla(arr, i => i.k)).map(([k, a]) => [k, sum(a)]).sort((a, b) => b[1] - a[1])[0];
+  const sat = Object.entries(grupla(arr.filter(i => i.v > 0), i => i.s)).map(([k, a]) => [k, sum(a)]).sort((a, b) => b[1] - a[1])[0];
+  let ikinci;
+  if (ay === 'hepsi') {
+    const n = D.aylar.length;
+    ikinci = `<div class="kpi"><span>Aylık ortalama</span><b>${tl(top / n)}</b><small>${n} ay üzerinden</small></div>`;
+  } else {
+    const i = D.aylar.indexOf(ay);
+    const once = i > 0 ? sum(secili({ay: D.aylar[i - 1]})) : null;
+    const fark = once ? (top - once) / once * 100 : null;
+    ikinci = `<div class="kpi"><span>Önceki ay (${i > 0 ? ayKisa(D.aylar[i - 1]) : '–'})</span><b>${once !== null ? tl(once) : '–'}</b><small>${fark !== null ? (fark >= 0 ? '▲ %' : '▼ %') + Math.abs(fark).toFixed(0) + (fark >= 0 ? ' daha fazla' : ' daha az') + ' bu ay' : ''}</small></div>`;
+  }
+  return `<div class="kpis">
+    <div class="kpi"><span>${st.kat ? esc(st.kat) + ' toplamı' : 'Toplam harcama'}</span><b>${tl(top)}</b><small>${arr.length} işlem</small></div>
+    ${ikinci}
+    ${st.kat ? (() => { const genel = sum(secili({kat: null})); return `<div class="kpi"><span>Toplam içindeki payı</span><b>%${(100 * top / (genel || 1)).toFixed(0)}</b><small>toplam ${tl(genel)}</small></div>`; })()
+      : `<div class="kpi"><span>En büyük kategori</span><b style="font-size:18px">${kat ? esc(kat[0]) : '–'}</b><small>${kat ? tl(kat[1]) + ' · %' + (100 * kat[1] / (top || 1)).toFixed(0) : ''}</small></div>`}
+    <div class="kpi"><span>En çok harcanan yer</span><b style="font-size:18px">${sat ? esc(sat[0]) : '–'}</b><small>${sat ? tl(sat[1]) : ''}</small></div>
+  </div>`;
+}
+
+function kategoriKart(arr) {
+  const top = sum(arr) || 1;
+  const g = Object.entries(grupla(arr, i => i.k)).map(([k, a]) => {
+    const parca = BANKS.filter(b => st.bankalar.has(b.id)).map(b => [b, sum(a.filter(i => i.b === b.id))]);
+    return {k, v: sum(a), parca, n: a.length, tah: sum(a.filter(i => i.g))};
+  }).sort((a, b) => b.v - a.v);
+  const mx = Math.max(...g.map(x => x.v), 1);
+  const cok = st.bankalar.size > 1;
+  return `<div class="card"><h2>Kategoriler <small>bir kategoriye tıklayın: işlemler ona göre süzülür</small></h2>
+    ${cok ? `<div class="legend">${BANKS.filter(b => st.bankalar.has(b.id)).map(b => `<span><span class="bd" style="background:${b.renk}"></span>${b.ad}</span>`).join('')}</div>` : ''}
+    ${g.map(x => `<div class="hb${st.kat === x.k ? ' on' : ''}" data-k="${esc(x.k)}" title="${x.n} işlem${x.tah > 0 ? ' · ' + tl(x.tah) + ' kategorisi tahmini' : ''}">
+      <span class="l">${esc(x.k)}${x.tah > 0.5 * x.v ? '<span class="tag">tahmini</span>' : ''}</span>
+      <span class="t">${x.parca.filter(([, v]) => v > 0).map(([b, v]) => `<span style="width:${100 * v / mx}%;background:${cok ? b.renk : 'var(--acc)'}"></span>`).join('')}</span>
+      <span class="v">${tl(x.v)}<small>%${(100 * x.v / top).toFixed(0)}</small></span></div>`).join('')}
+  </div>`;
+}
+
+function bankaKart(arr) {
+  const top = sum(arr) || 1;
+  const g = BANKS.filter(b => st.bankalar.has(b.id)).map(b => ({b, v: sum(arr.filter(i => i.b === b.id)), n: arr.filter(i => i.b === b.id).length}));
+  const mx = Math.max(...g.map(x => x.v), 1);
+  return `<div class="card"><h2>Bankalar <small>bir bankaya tıklayın: yalnız onu göster</small></h2>
+    ${g.map(x => `<div class="hb" data-bk="${x.b.id}"><span class="l"><span class="bd" style="background:${x.b.renk}"></span>${x.b.ad}</span>
+      <span class="t"><span style="width:${100 * x.v / mx}%;background:${x.b.renk}"></span></span>
+      <span class="v">${tl(x.v)}<small>%${(100 * x.v / top).toFixed(0)}</small></span></div>`).join('')}
+    ${saticiListe(arr)}
+  </div>`;
+}
+
+function saticiListe(arr) {
+  const g = Object.entries(grupla(arr, i => i.s)).map(([s, a]) => ({s, v: sum(a), n: a.filter(i => i.v > 0).length})).filter(x => x.v > 0)
+    .sort((a, b) => b.v - a.v).slice(0, 8);
+  return `<h2 style="margin-top:16px">En çok harcanan yerler</h2><table><tbody>${g.map(x =>
+    `<tr class="click" data-q="${esc(x.s)}"><td>${esc(x.s)}</td><td class="n" style="color:var(--mut)">${x.n} işlem</td><td class="n">${tl(x.v)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function ayGrafik() {
+  const veri = D.aylar.map(m => ({m, p: BANKS.filter(b => st.bankalar.has(b.id)).map(b => [b, sum(secili({ay: m}).filter(i => i.b === b.id))])}));
+  const mx = Math.max(...veri.map(x => x.p.reduce((s, [, v]) => s + v, 0)), 1);
+  const W = 720, H = 230, sol = 8, alt = 26, ust = 22, bw = (W - sol * 2) / veri.length;
+  let s = '';
+  veri.forEach((x, i) => {
+    const bx = sol + i * bw + bw * .2, w = bw * .6;
+    let y = H - alt, top = 0;
+    for (const [b, v] of x.p) { if (v <= 0) continue; const h = v / mx * (H - alt - ust); y -= h; top += v;
+      s += `<rect x="${bx}" y="${y}" width="${w}" height="${Math.max(h - 1, .5)}" rx="2" fill="${b.renk}"><title>${ayAd(x.m)} · ${b.ad}: ${tl(v)}</title></rect>`; }
+    s = `<g class="mbar" data-ay="${x.m}">` + s + `<text x="${bx + w / 2}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${nf0.format(top / 1000)}b</text>` +
+        `<text x="${bx + w / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mut)">${ayKisa(x.m)}${(BANKS.some(b => st.bankalar.has(b.id) && D.kapsam_beklenen[b.id] && (D.kapsam[x.m][b.id] ?? 0) < .95)) ? '*' : ''}</text></g>`;
+    veri[i].svg = s; s = '';
+  });
+  return `<div class="card"><h2>Aylara göre <small>bir aya tıklayın: o ayın sekmesine geçer · * = bazı bankaların verisi eksik</small></h2>
+    <div class="legend">${BANKS.filter(b => st.bankalar.has(b.id)).map(b => `<span><span class="bd" style="background:${b.renk}"></span>${b.ad}</span>`).join('')}</div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Aylara göre harcama">${veri.map(x => x.svg).join('')}</svg></div>`;
+}
+
+function matris(arr, satir, sutunlar, sutunAd, sutunF, baslik, alt) {
+  const satirlar = Object.entries(grupla(arr, i => i[satir])).map(([k, a]) => ({k, a, v: sum(a)})).sort((a, b) => b.v - a.v);
+  const hucre = (a, s) => { const v = sum(a.filter(i => sutunF(i) === s)); return Math.abs(v) < .5 ? '<td class="n z">–</td>' : `<td class="n cell" data-c="${s}">${tl(v)}</td>`; };
+  return `<div class="card"><h2>${baslik} <small>${alt}</small></h2><div class="tw"><table>
+    <thead><tr><th>${satir === 'k' ? 'Kategori' : 'Satıcı'}</th>${sutunlar.map(s => `<th class="n">${sutunAd(s)}</th>`).join('')}<th class="n">Toplam</th></tr></thead>
+    <tbody>${satirlar.map(r => `<tr data-k="${esc(r.k)}"><td class="cell" data-c="">${esc(r.k)}</td>${sutunlar.map(s => hucre(r.a, s)).join('')}<td class="n"><b>${tl(r.v)}</b></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>Toplam</td>${sutunlar.map(s => `<td class="n">${tl(sum(arr.filter(i => sutunF(i) === s)))}</td>`).join('')}<td class="n">${tl(sum(arr))}</td></tr></tfoot>
+  </table></div></div>`;
+}
+
+function islemTablo(arr) {
+  const q = st.q.trim().toLocaleLowerCase('tr');
+  let a = q ? arr.filter(i => (i.s + ' ' + i.a + ' ' + i.k).toLocaleLowerCase('tr').includes(q)) : arr.slice();
+  a.sort(st.sira === 'tutar' ? (x, y) => y.v - x.v : (x, y) => y.t.localeCompare(x.t) || y.v - x.v);
+  const g = a.slice(0, st.limit);
+  return `<div class="card" id="islemler"><h2>İşlemler <small>${a.length} işlem · ${tl(sum(a), true)}</small></h2>
+    <div class="tools"><input id="q" type="search" placeholder="Satıcı, açıklama veya kategori ara…" value="${esc(st.q)}">
+      <select id="sira"><option value="tarih"${st.sira === 'tarih' ? ' selected' : ''}>Tarihe göre</option><option value="tutar"${st.sira === 'tutar' ? ' selected' : ''}>Tutara göre</option></select></div>
+    <div class="tw"><table><thead><tr><th>Tarih</th><th>Satıcı</th><th>Kategori</th><th>Kart</th><th class="n">Tutar</th></tr></thead><tbody>
+    ${g.map(i => `<tr><td>${tarih(i.t)}</td><td title="${esc(i.a)}">${esc(i.s)}${i.x ? `<span class="tag">taksit ${i.x}</span>` : ''}${i.tur === 'iade' ? '<span class="tag">iade</span>' : ''}${i.tur === 'faiz_ucret' ? '<span class="tag">faiz/ücret</span>' : ''}</td>
+      <td>${esc(i.k)}${i.g ? '<span class="tag" title="Kategori kurala göre tahmin edildi">tahmini</span>' : ''}</td>
+      <td><span class="bd" style="background:${BANK[i.b].renk}"></span>${BANK[i.b].ad}</td>
+      <td class="n${i.v < 0 ? ' neg' : ''}">${tl(i.v, true)}</td></tr>`).join('')}
+    </tbody></table></div>${a.length > st.limit ? `<button class="more" id="more">${a.length - st.limit} işlem daha göster</button>` : ''}</div>`;
+}
+
+function durum() {
+  const satir = D.aylar.map(m => `<tr><td>${ayAd(m)}</td>${BANKS.map(b => { const d = D.donemler[m][b.id];
+    return `<td class="n"><span class="cov ${d ? 'f' : 'p'}">${d ? kisaT(d[0]) + '–' + kisaT(d[1]) : 'henüz yok'}</span></td>`; }).join('')}</tr>`).join('');
+  return `<div class="card"><h2>Hangi ayın ekstresi var? <small>ay = ekstre döneminin başladığı ay</small></h2><div class="tw"><table>
+      <thead><tr><th>Ay</th>${BANKS.map(b => `<th class="n">${b.ad}</th>`).join('')}</tr></thead><tbody>${satir}</tbody></table></div>
+      <ul class="plain">${BANKS.map(b => `<li><b>${b.ad}</b> (${esc(D.kart[b.id])}): son ekstre ${D.son_ekstre[b.id] ? tarih(D.son_ekstre[b.id]) : '–'}. ${esc(D.bekleyen[b.id] || '')}</li>`).join('')}</ul></div>
+    <div class="card"><h2>Mutabakat <small>ekstre toplamı ile ayrıştırılan işlemlerin karşılaştırması</small></h2>
+      <p style="margin:0 0 8px">${D.mutabakat.toplam} ekstrenin ${D.mutabakat.toplam - D.mutabakat.farkli.length} tanesi kuruşu kuruşuna tuttu.</p>
+      ${D.mutabakat.farkli.length ? `<div class="tw"><table><thead><tr><th>Banka</th><th>Ekstre</th><th class="n">Fark</th><th>Olası neden</th></tr></thead><tbody>${D.mutabakat.farkli.map(f =>
+        `<tr><td>${BANK[f.banka].ad}</td><td>${tarih(f.donem.length === 7 ? f.donem + '-01' : f.donem)}</td><td class="n">${tl(f.fark, true)}</td><td>${esc(f.neden)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>
+    <div class="card"><h2>Kalan taksitler</h2>${D.kalan_taksit.length ? `<table><thead><tr><th>Kart</th><th>Satıcı</th><th class="n">Kalan</th><th class="n">Taksit</th><th class="n">Kalan tutar</th></tr></thead><tbody>${D.kalan_taksit.map(x =>
+        `<tr><td>${BANK[x.banka].ad}</td><td>${esc(x.satici)}</td><td class="n">${x.kalan_taksit} / ${x.taksit_sayisi}</td><td class="n">${tl(x.taksit_tutari, true)}</td><td class="n"><b>${tl(x.kalan_tutar, true)}</b></td></tr>`).join('')}</tbody></table>` : '<p>Bilinen kalan taksit yok.</p>'}
+      <p class="note">Yalnızca elimizdeki ekstrelerde görünen taksitler.</p></div>
+    <div class="card"><h2>Notlar</h2><ul class="plain">${D.notlar.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+}
+
+/* ---------------- ana cizim ---------------- */
+function render() {
+  tabs(); chips();
+  const main = document.getElementById('main');
+  if (st.ay === 'durum') { main.innerHTML = durum(); return; }
+  const arr = secili();
+  const tum = secili({kat: null});
+  let h = (st.ay !== 'hepsi' ? donemSatiri(st.ay) : '') + uyarilar(st.ay) + kpis(arr, st.ay);
+  if (st.ay === 'hepsi') {
+    h += ayGrafik();
+    h += `<div class="grid2">${kategoriKart(tum)}${bankaKart(arr)}</div>`;
+    h += matris(st.kat ? arr : tum, st.kat ? 's' : 'k', D.aylar, ayKisa, i => i.m,
+      st.kat ? esc(st.kat) + ' · aylara göre satıcılar' : 'Kategori × ay', 'hücreye tıklayın: o ayı açar');
+  } else {
+    h += `<div class="grid2">${kategoriKart(tum)}${bankaKart(arr)}</div>`;
+    const bs = BANKS.filter(b => st.bankalar.has(b.id)).map(b => b.id);
+    if (bs.length > 1) h += matris(st.kat ? arr : tum, st.kat ? 's' : 'k', bs, b => BANK[b].ad, i => i.b,
+      st.kat ? esc(st.kat) + ' · bankalara göre' : 'Kategori × banka', 'satıra tıklayın: kategoriyi süzer');
+  }
+  h += islemTablo(arr);
+  main.innerHTML = h;
+  baglantilar();
+}
+function baglantilar() {
+  const main = document.getElementById('main');
+  main.querySelectorAll('[data-durum]').forEach(e => e.onclick = ev => { ev.preventDefault(); st.ay = 'durum'; kaydet(); render(); window.scrollTo({top: 0}); });
+  main.querySelectorAll('.hb[data-k]').forEach(e => e.onclick = () => { st.kat = st.kat === e.dataset.k ? null : e.dataset.k; st.limit = 150; render(); });
+  main.querySelectorAll('.hb[data-bk]').forEach(e => e.onclick = () => { st.bankalar = new Set([e.dataset.bk]); kaydet(); render(); });
+  main.querySelectorAll('.mbar').forEach(e => e.onclick = () => { st.ay = e.dataset.ay; kaydet(); render(); window.scrollTo({top: 0}); });
+  main.querySelectorAll('tr[data-q]').forEach(e => e.onclick = () => { st.q = e.dataset.q; render(); document.getElementById('islemler').scrollIntoView({behavior: 'smooth'}); });
+  main.querySelectorAll('tbody tr[data-k]').forEach(tr => tr.querySelectorAll('td.cell').forEach(td => td.onclick = () => {
+    const c = td.dataset.c, k = tr.dataset.k;
+    if (st.ay === 'hepsi' && c && D.aylar.includes(c)) { st.ay = c; if (!st.kat) st.kat = k; else st.q = k; kaydet(); }
+    else if (!st.kat) st.kat = k; else st.q = k;
+    render(); window.scrollTo({top: 0});
+  }));
+  const q = document.getElementById('q');
+  if (q) q.oninput = () => { st.q = q.value; const p = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); };
+  const s = document.getElementById('sira'); if (s) s.onchange = () => { st.sira = s.value; render(); };
+  const m = document.getElementById('more'); if (m) m.onclick = () => { st.limit += 300; render(); };
+}
+document.getElementById('sub').textContent = `${ayAd(D.aylar[0])} – ${ayAd(D.aylar[D.aylar.length - 1])} · ${D.islemler.length} işlem · son güncelleme ${D.guncelleme}`;
+render();
+</script>
+</body>
+</html>
